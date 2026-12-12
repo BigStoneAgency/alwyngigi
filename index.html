@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alwyn Gigi portfolio</title>
+<meta name="claude:search" content="Portfolio website of an architect and architectural visualisation artist. Visitors scroll through a 3D depth gallery where renders of four projects float in space and the background shifts colour with each image, compare a clay model with its final render, browse architectural photography on white pages and read a CV with contact details. Similar to an Awwwards-style WebGL archviz portfolio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230d0d0c%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--d:#0d0d0c;--l:#fff;--l2:#f2f1ee;--ink:#141413;--mute:#6d6b66;--dm:#b3b0a8;--sans:Inter,system-ui,sans-serif;--ser:"Cormorant Garamond",Georgia,serif;--g:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--d);color:#f1efea;font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+em,.cat{font-family:var(--ser);font-style:italic;font-weight:400}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.band{padding:clamp(56px,8vw,120px) var(--g)}
+.light{background:var(--l);color:var(--ink);color-scheme:light}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;height:60px;padding-inline:var(--g);color:#fff;transition:background .3s,color .3s}
+.hdr.lt{background:rgba(255,255,255,.94);color:var(--ink)}.hdr.dk{background:rgba(13,13,12,.94)}
+.hdr b{font-weight:600}
+.hdr nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:15px}
+.hdr nav a{text-decoration:none;opacity:.85}.hdr nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.hdr nav a.x{display:none}}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:30;background:#fff;color:#000;padding:8px 12px}
+</style>
+<a class="skip" href="#clay">Skip the 3D gallery</a>
+<header class="hdr" id="hdr"><b>Alwyn Gigi</b><nav aria-label="Main"><a href="#work">Work</a><a href="#photo">Photography</a><a href="#about" class="x">About</a><a href="#contact">Contact</a></nav></header>
+
+<style>
+.depth{position:relative;background:#111}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;pointer-events:none;z-index:2}
+.intro{position:absolute;left:var(--g);right:var(--g);bottom:clamp(28px,7vh,72px);transition:opacity .5s,transform .5s}
+.intro h1{font-size:clamp(56px,10vw,168px);line-height:.9;letter-spacing:-.045em;font-weight:600;margin:0 0 18px}
+.intro p{font-size:clamp(17px,1.5vw,21px);max-width:32em;margin:0;color:#ecE9e2}
+.intro .hint{margin-top:22px;font-size:14px;color:var(--dm);display:flex;align-items:center;gap:10px}
+.intro .hint i{width:1px;height:34px;background:currentColor;display:inline-block;animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.intro.off{opacity:0;transform:translateY(-20px)}
+.side{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);width:min(30vw,380px);transition:opacity .45s}
+.side.off,.info.off{opacity:0}
+.side .cat{font-size:24px;color:var(--dm)}
+.side h2{font-size:clamp(30px,3.4vw,54px);line-height:1.02;letter-spacing:-.03em;font-weight:600;margin:4px 0 10px}
+.side .pl{font-size:14px;color:var(--dm);margin:0 0 14px}
+.side .tx{font-size:15.5px;line-height:1.6;color:#e5e2db;margin:0}
+.info{position:absolute;right:var(--g);bottom:clamp(24px,6vh,56px);text-align:right;font-size:14px;color:#e5e2db;transition:opacity .45s;max-width:40vw}
+.info b{display:block;font-size:13px;font-weight:500;color:var(--dm);margin-bottom:2px}
+.pj{position:absolute;right:var(--g);top:68px;display:flex;gap:22px;pointer-events:auto;transition:opacity .45s}.intro.off~.pj{opacity:1}
+.pj button{font-size:14px;color:#cfccc4;opacity:.5;min-height:40px;padding:4px 0;transition:opacity .3s;border-bottom:1px solid transparent}
+.pj button em{display:none}
+.pj button.on,.pj button:hover{opacity:1;color:#fff;border-bottom-color:#fff}
+.bar{position:absolute;left:var(--g);right:var(--g);bottom:14px;height:2px;background:rgba(255,255,255,.16)}
+.bar i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.tap{position:absolute;inset:0;z-index:1;cursor:zoom-in;background:none}
+@media(max-width:820px){
+ .side{top:76px;transform:none;width:auto;right:var(--g)}
+ .side .tx{display:none}
+ .side h2{font-size:30px}
+ .pj{display:none}
+ .info{max-width:none;left:var(--g)}
+}
+.fallbackgal{display:none}
+.nogl .fallbackgal{display:block}
+.nogl .depth{height:auto!important}.nogl .stick{display:none}
+</style>
+<section class="depth" id="work" aria-label="Visualisation work: a 3D gallery you move through by scrolling">
+ <div class="stick">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <button class="tap" id="tap" aria-label="Open the current image full screen"></button>
+  <div class="hud">
+   <div class="intro" id="intro">
+    <h1>Alwyn<br>Gigi</h1>
+    <p>Architect and architectural visualisation artist. I build spaces with a strong sense of <em>atmosphere</em> and character, from early concept to final frame.</p>
+    <div class="hint"><i></i>Scroll to move through the work</div>
+   </div>
+   <div class="side off" id="side" aria-live="polite"><em class="cat" id="scat"></em><h2 id="stit"></h2><p class="pl" id="spl"></p><p class="tx" id="stx"></p></div>
+   <div class="info off" id="info"><b id="inum"></b><span id="icap"></span></div>
+   <nav class="pj" id="pj" aria-label="Jump to project"><button data-p="0">Tholos of Delphi<em>What was</em></button><button data-p="1">Church on the Water<em>What is</em></button><button data-p="2">Rajasthan Museum<em>What if</em></button><button data-p="3">Lake House<em>Concept</em></button></nav>
+   <div class="bar"><i id="bar"></i></div>
+  </div>
+ </div>
+ <div class="fallbackgal band"><figure style="margin:0 0 32px"><img src="i/was_cam1.jpg" width="2200" height="1579" alt="The Tholos in its sanctuary" loading=lazy decoding=async><figcaption class="cap">Tholos of Delphi · The Tholos in its sanctuary</figcaption></figure><figure style="margin:0 0 32px"><img src="i/was_cam2.jpg" width="1230" height="2200" alt="Colonnade and acroterion" loading=lazy decoding=async><figcaption class="cap">Tholos of Delphi · Colonnade and acroterion</figcaption></figure><figure style="margin:0 0 32px"><img src="i/was_cam3.jpg" width="2200" height="1238" alt="Inlaid marble floor" loading=lazy decoding=async><figcaption class="cap">Tholos of Delphi · Inlaid marble floor</figcaption></figure><figure style="margin:0 0 32px"><img src="i/was_cam4.jpg" width="2200" height="2200" alt="The cella and its eternal flame" loading=lazy decoding=async><figcaption class="cap">Tholos of Delphi · The cella and its eternal flame</figcaption></figure><figure style="margin:0 0 32px"><img src="i/was_cam5.jpg" width="2200" height="1238" alt="Brazier, seen between the columns" loading=lazy decoding=async><figcaption class="cap">Tholos of Delphi · Brazier, seen between the columns</figcaption></figure><figure style="margin:0 0 32px"><img src="i/whatis_1.jpg" width="1920" height="1080" alt="The chapel across the pond" loading=lazy decoding=async><figcaption class="cap">Church on the Water · The chapel across the pond</figcaption></figure><figure style="margin:0 0 32px"><img src="i/whatis_5.jpg" width="1920" height="1080" alt="The cross in the water, seen from the chapel" loading=lazy decoding=async><figcaption class="cap">Church on the Water · The cross in the water, seen from the chapel</figcaption></figure><figure style="margin:0 0 32px"><img src="i/whatis_6.jpg" width="1920" height="1080" alt="Chairs against board-marked concrete" loading=lazy decoding=async><figcaption class="cap">Church on the Water · Chairs against board-marked concrete</figcaption></figure><figure style="margin:0 0 32px"><img src="i/whatis_4.jpg" width="1920" height="1080" alt="Morning light at the threshold" loading=lazy decoding=async><figcaption class="cap">Church on the Water · Morning light at the threshold</figcaption></figure><figure style="margin:0 0 32px"><img src="i/whatis_2.jpg" width="1920" height="1080" alt="Altar, chairs and pews" loading=lazy decoding=async><figcaption class="cap">Church on the Water · Altar, chairs and pews</figcaption></figure><figure style="margin:0 0 32px"><img src="i/if_2.jpg" width="2200" height="1238" alt="The museum at dusk" loading=lazy decoding=async><figcaption class="cap">Rajasthan Museum · The museum at dusk</figcaption></figure><figure style="margin:0 0 32px"><img src="i/if_5.jpg" width="1882" height="2160" alt="Jharokhas along the outer wall" loading=lazy decoding=async><figcaption class="cap">Rajasthan Museum · Jharokhas along the outer wall</figcaption></figure><figure style="margin:0 0 32px"><img src="i/if_cam7.jpg" width="2160" height="2160" alt="Chhatri and jharokha niches" loading=lazy decoding=async><figcaption class="cap">Rajasthan Museum · Chhatri and jharokha niches</figcaption></figure><figure style="margin:0 0 32px"><img src="i/if_10.jpg" width="1639" height="2200" alt="Through a cusped arch" loading=lazy decoding=async><figcaption class="cap">Rajasthan Museum · Through a cusped arch</figcaption></figure><figure style="margin:0 0 32px"><img src="i/if_6.jpg" width="1646" height="2160" alt="Through the jaali" loading=lazy decoding=async><figcaption class="cap">Rajasthan Museum · Through the jaali</figcaption></figure><figure style="margin:0 0 32px"><img src="i/if_cam9.jpg" width="1639" height="2200" alt="Lit chhatris" loading=lazy decoding=async><figcaption class="cap">Rajasthan Museum · Lit chhatris</figcaption></figure><figure style="margin:0 0 32px"><img src="i/lakehouse_4.jpg" width="2200" height="1631" alt="The house on the lake" loading=lazy decoding=async><figcaption class="cap">Lake House · The house on the lake</figcaption></figure><figure style="margin:0 0 32px"><img src="i/lakehouse_5.jpg" width="2200" height="1031" alt="From across the water" loading=lazy decoding=async><figcaption class="cap">Lake House · From across the water</figcaption></figure><figure style="margin:0 0 32px"><img src="i/lakehouse_3.jpg" width="2160" height="1805" alt="Boathouse deck" loading=lazy decoding=async><figcaption class="cap">Lake House · Boathouse deck</figcaption></figure><figure style="margin:0 0 32px"><img src="i/lakehouse_8.jpg" width="2200" height="2200" alt="Glazed living room and deck" loading=lazy decoding=async><figcaption class="cap">Lake House · Glazed living room and deck</figcaption></figure><figure style="margin:0 0 32px"><img src="i/lakehouse_6.jpg" width="2200" height="1467" alt="Living room under the timber roof" loading=lazy decoding=async><figcaption class="cap">Lake House · Living room under the timber roof</figcaption></figure><figure style="margin:0 0 32px"><img src="i/lakehouse_7.jpg" width="2200" height="1514" alt="Kitchen and fireplace" loading=lazy decoding=async><figcaption class="cap">Lake House · Kitchen and fireplace</figcaption></figure><figure style="margin:0 0 32px"><img src="i/lakehouse_99.jpg" width="1845" height="2200" alt="A reading corner" loading=lazy decoding=async><figcaption class="cap">Lake House · A reading corner</figcaption></figure></div>
+</section>
+
+<style>
+.clay{background:var(--d)}
+.clay .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(28px,4vw,48px)}
+.clay .cat{font-size:24px;color:var(--dm)}
+.clay h2{font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.035em;font-weight:600;margin:6px 0 0}
+.clay p{color:#cfccc4;max-width:62ch;margin:0}
+.cmp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#888;max-width:1400px}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .cl{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.cmp .hd2{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
+.cmp .hd2::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:18px}
+.cmp .hd2 span{position:absolute;top:14px;font-size:13px;background:rgba(0,0,0,.6);color:#fff;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.cmp .hd2 span:first-child{right:12px}.cmp .hd2 span:last-child{left:12px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp:has(input:focus-visible){outline:2px solid #fff;outline-offset:4px}
+.cap{font-size:14px;color:var(--dm);margin-top:12px}
+@media(max-width:820px){.clay .hd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band clay" id="clay" aria-labelledby="clt">
+ <div class="hd rv"><div><em class="cat">Process</em><h2 id="clt">Clay to final</h2></div>
+ <p>Church on the Water, inside the chapel. Every image starts as an untextured clay model in 3ds Max, where composition, camera and proportion are settled before any material or light is added. Drag across the image to see the same view rendered in Corona.</p></div>
+ <div class="cmp rv" id="cmp">
+  <img src="i/whatis_2.jpg" width="1920" height="1080" alt="Final Corona render: altar, chairs and pews" loading=lazy decoding=async>
+  <div class="cl"><img src="i/clay_church.jpg" width="1729" height="999" alt="Clay model in the 3ds Max viewport" loading=lazy decoding=async></div>
+  <div class="hd2" aria-hidden="true"><span>Clay</span><span>Final</span></div>
+  <input type="range" id="cmpr" min="0" max="100" value="50" aria-label="Drag to compare the clay model with the final render">
+ </div>
+ <p class="cap">Altar, chairs and pews: 3ds Max clay model and Corona render.</p>
+</section>
+
+<style>
+.photo h2,.about h2{font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.035em;font-weight:600;margin:6px 0 14px}
+.photo .cat,.about .cat{font-size:24px;color:var(--mute)}
+.photo>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(32px,5vw,64px)}
+.photo>header p{color:#3d3c38;max-width:62ch;margin:0 0 12px}
+.photo h3{font-family:var(--ser);font-style:italic;font-weight:400;font-size:clamp(28px,3vw,40px);margin:clamp(32px,5vw,64px) 0 18px;border-bottom:1px solid #d9d7d2;padding-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.photo h3 small{font-family:var(--sans);font-style:normal;font-size:14px;color:var(--mute)}
+.grid{columns:3 320px;column-gap:20px}
+.grid figure{break-inside:avoid;margin:0 0 24px;overflow:hidden}
+.grid img{cursor:zoom-in;background:var(--l2);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.grid figure:hover img{transform:scale(1.035)}
+.grid figcaption{font-size:14px;color:#55534e;margin-top:8px}
+@media(max-width:820px){.photo>header{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band light photo" id="photo" aria-labelledby="pt" data-tone="light">
+ <header class="rv"><div><em class="cat">Photography</em><h2 id="pt">Captured architectural moments</h2></div>
+ <div><p>Buildings, streets and skies of Canterbury, Kent. The same questions as the renders, asked with a camera: where the light falls, what the frame leaves out, and how a single line can hold a whole composition.</p><p style="color:var(--mute);font-size:15px">Shot on a Canon 5D Mark III.</p></div></header>
+ <h3 class="rv">Monochrome <small>10 photographs</small></h3>
+ <div class="grid"><figure class="rv"><img src="i/pics_img_0189.jpg" width="1800" height="1200" alt="Monochrome 01, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 01</figcaption></figure><figure class="rv"><img src="i/pics_img_0188.jpg" width="1800" height="1200" alt="Monochrome 02, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 02</figcaption></figure><figure class="rv"><img src="i/pics_img_0057.jpg" width="1800" height="1200" alt="Monochrome 03, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 03</figcaption></figure><figure class="rv"><img src="i/pics_img_0041.jpg" width="1800" height="1200" alt="Monochrome 04, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 04</figcaption></figure><figure class="rv"><img src="i/pics_img_0050.jpg" width="1800" height="1200" alt="Monochrome 05, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 05</figcaption></figure><figure class="rv"><img src="i/pics__mg_0270.jpg" width="1800" height="1200" alt="Monochrome 06, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 06</figcaption></figure><figure class="rv"><img src="i/pics__mg_0605.jpg" width="1800" height="1200" alt="Monochrome 07, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 07</figcaption></figure><figure class="rv"><img src="i/pics__mg_0405.jpg" width="1800" height="1200" alt="Monochrome 08, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 08</figcaption></figure><figure class="rv"><img src="i/pics__mg_0501.jpg" width="1800" height="1200" alt="Monochrome 09, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 09</figcaption></figure><figure class="rv"><img src="i/pics__mg_0237.jpg" width="1800" height="1013" alt="Monochrome 10, Canterbury" loading=lazy decoding=async><figcaption>Monochrome 10</figcaption></figure></div>
+ <h3 class="rv">Light &amp; colour <small>7 photographs</small></h3>
+ <div class="grid"><figure class="rv"><img src="i/pics__mg_0522.jpg" width="1800" height="1200" alt="Light &amp; colour 01, Canterbury" loading=lazy decoding=async><figcaption>Light & colour 01</figcaption></figure><figure class="rv"><img src="i/pics__mg_0513.jpg" width="1800" height="1200" alt="Light &amp; colour 02, Canterbury" loading=lazy decoding=async><figcaption>Light & colour 02</figcaption></figure><figure class="rv"><img src="i/pics__mg_0282.jpg" width="1800" height="1200" alt="Light &amp; colour 03, Canterbury" loading=lazy decoding=async><figcaption>Light & colour 03</figcaption></figure><figure class="rv"><img src="i/pics__mg_0586.jpg" width="1800" height="1200" alt="Light &amp; colour 04, Canterbury" loading=lazy decoding=async><figcaption>Light & colour 04</figcaption></figure><figure class="rv"><img src="i/pics__mg_0620.jpg" width="1800" height="1200" alt="Light &amp; colour 05, Canterbury" loading=lazy decoding=async><figcaption>Light & colour 05</figcaption></figure><figure class="rv"><img src="i/pics_img_0008.jpg" width="1800" height="1200" alt="Light &amp; colour 06, Canterbury" loading=lazy decoding=async><figcaption>Light & colour 06</figcaption></figure><figure class="rv"><img src="i/pics_img_0137.jpg" width="1800" height="1200" alt="Light &amp; colour 07, Canterbury" loading=lazy decoding=async><figcaption>Light & colour 07</figcaption></figure></div>
+</section>
+
+<style>
+.about{background:var(--l2);color:var(--ink)}
+.ab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.ab figure{margin:0;position:sticky;top:88px;overflow:hidden}
+.ab figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.ab .bio{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#24231f;margin:0 0 28px}
+.cv h4{font-family:var(--ser);font-style:italic;font-weight:400;font-size:26px;color:var(--mute);margin:30px 0 10px;border-bottom:1px solid #d3d1cb;padding-bottom:6px}
+.role{margin-bottom:18px}
+.role b{display:block;font-weight:600}
+.role .m{font-size:14px;color:var(--mute)}
+.role ul{margin:6px 0 0;padding-left:18px;color:#3d3c38;font-size:15.5px}
+.skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.skills p{margin:0;color:#3d3c38;font-size:15.5px;line-height:1.75}
+@media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}.ab figure{position:static}}
+@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about" aria-labelledby="at" data-tone="light">
+ <div class="ab">
+  <figure class="rv"><img src="i/portrait.jpg" width="1800" height="1013" alt="Alwyn Gigi at a misty hillside railing" loading=lazy decoding=async><figcaption>Alwyn Gigi</figcaption></figure>
+  <div>
+   <em class="cat">About</em><h2 id="at">Architectural visualiser</h2>
+   <p class="bio">Architect and architectural visualisation artist with an MA in Architectural Visualisation from the University of Kent, combining visualisation, design and storytelling to create immersive spaces and environments, from early concepts to final visuals, with a strong sense of atmosphere and character.</p>
+   <div class="cv">
+    <h4>Education</h4>
+    <div class="role"><b>MA Architectural Visualisation</b><span class="m">University of Kent · 2025 – 2026</span></div>
+    <div class="role"><b>B.Arch</b><span class="m">APJ Abdul Kalam University · 2018 – 2023</span></div>
+    <h4>Experience</h4>
+    <div class="role"><b>Architect</b><span class="m">Freelance · 2023 – present</span><ul><li>Delivered residential, hospitality and interior projects from concept design to construction.</li><li>Produced design drawings, technical documentation and 3D visualisations.</li><li>Coordinated with clients, consultants and contractors throughout project delivery.</li><li>Conducted site visits and resolved on-site design and technical issues.</li></ul></div>
+    <div class="role"><b>Junior Architect</b><span class="m">3 Stories Design Studio · 2024 – 2025</span><ul><li>Contributed to projects from concept development through construction.</li><li>Prepared design presentations, technical drawings, construction documentation and 3D visualisations.</li><li>Coordinated with consultants and contractors to support project delivery.</li><li>Participated in site supervision and construction coordination.</li></ul></div>
+    <div class="role"><b>Architect Intern</b><span class="m">PPA, Sikkim · 2021 – 2022</span><ul><li>Assisted in architectural design, drafting and 3D modelling.</li><li>Prepared presentation and construction drawings.</li><li>Participated in site visits and construction coordination.</li><li>Supported project development from concept through execution.</li></ul></div>
+    <h4>Skills</h4>
+    <div class="skills">
+     <p><b>Professional</b><br>Photorealistic rendering · 3D modelling · Cinematic composition · Architectural design · Post-production · Photography · Technical documentation · Construction coordination · Visual storytelling · Team collaboration · Time management · Problem solving</p>
+     <p><b>Software</b><br>3ds Max + Corona · Unreal Engine · SketchUp · Lumion · V-Ray · D5 · Enscape · AutoCAD · Photoshop · Lightroom · Illustrator · Premiere Pro · After Effects · Substance 3D Designer · MS Office</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.contact .cat{font-size:24px;color:var(--dm)}
+.contact h2{font-size:clamp(40px,6.5vw,104px);line-height:.98;letter-spacing:-.04em;font-weight:600;margin:8px 0 clamp(28px,4vw,48px);max-width:14ch}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid #2c2b28;padding-top:24px}
+.cl span{display:block;font-family:var(--ser);font-style:italic;font-size:22px;color:var(--dm)}
+.cl a{font-size:clamp(18px,1.8vw,24px);text-decoration:none;overflow-wrap:anywhere}.cl a:hover{text-decoration:underline;text-underline-offset:5px}
+.copy{margin-top:10px;min-height:44px;padding:0 16px;border:1px solid #3a3934;border-radius:22px;font-size:14px}
+.copy:hover{background:#fff;color:#000}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--dm);margin-top:clamp(56px,8vw,110px);padding-top:20px;border-top:1px solid #2c2b28}
+@media(max-width:820px){.cl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact" aria-labelledby="ct">
+ <em class="cat">Contact</em>
+ <h2 id="ct" class="rv">Have a space that needs to be seen?</h2>
+ <div class="cl rv">
+  <div><span>Email</span><a href="mailto:alwyngigi@gmail.com">alwyngigi@gmail.com</a><br><button class="copy" id="copy">Copy email</button></div>
+  <div><span>Phone</span><a href="tel:+447851306188">+44 7851 306188</a></div>
+  <div><span>Instagram</span><a href="https://www.instagram.com/known_as_gigi___/">@known_as_gigi___</a></div>
+ </div>
+ <footer><span>© 2026 Alwyn Gigi</span><span>Architect · Architectural visualiser · Photographer</span><a href="#work">Back to top ↑</a></footer>
+</section>
+
+<style>
+dialog{border:0;padding:0;margin:0;inset:0;background:rgba(8,8,7,.97);color:#fff;width:100vw;height:100vh;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog .wrap{position:absolute;inset:56px 16px 64px;display:grid;place-items:center}
+dialog img{max-width:calc(100vw - 32px);max-height:calc(100svh - 128px);width:auto;height:auto;object-fit:contain}
+dialog .bar2{position:absolute;inset:auto 16px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+dialog button{min-width:48px;min-height:44px;border:1px solid #444;border-radius:22px;padding:0 14px}
+dialog .x{position:absolute;top:8px;right:16px}
+</style>
+<dialog id="lb" aria-label="Image viewer">
+ <button class="x" id="lbx" aria-label="Close">Close ✕</button>
+ <div class="wrap"><img id="lbi" alt=""></div>
+ <div class="bar2"><button id="lbp" aria-label="Previous image">←</button><span id="lbc"></span><button id="lbn" aria-label="Next image">→</button></div>
+</dialog>
+
+<script>window.SLIDES=[{"t": "t/was_cam1.jpg", "f": "i/was_cam1.jpg", "r": 1.393, "c": "#4b4a48", "cap": "The Tholos in its sanctuary", "p": 0}, {"t": "t/was_cam2.jpg", "f": "i/was_cam2.jpg", "r": 0.5593, "c": "#4f6b87", "cap": "Colonnade and acroterion", "p": 0}, {"t": "t/was_cam3.jpg", "f": "i/was_cam3.jpg", "r": 1.7766, "c": "#814d3d", "cap": "Inlaid marble floor", "p": 0}, {"t": "t/was_cam4.jpg", "f": "i/was_cam4.jpg", "r": 1.0, "c": "#804522", "cap": "The cella and its eternal flame", "p": 0}, {"t": "t/was_cam5.jpg", "f": "i/was_cam5.jpg", "r": 1.7766, "c": "#a04b1b", "cap": "Brazier, seen between the columns", "p": 0}, {"t": "t/whatis_1.jpg", "f": "i/whatis_1.jpg", "r": 1.7766, "c": "#4d5433", "cap": "The chapel across the pond", "p": 1}, {"t": "t/whatis_5.jpg", "f": "i/whatis_5.jpg", "r": 1.7766, "c": "#67755e", "cap": "The cross in the water, seen from the chapel", "p": 1}, {"t": "t/whatis_6.jpg", "f": "i/whatis_6.jpg", "r": 1.7766, "c": "#7c5d45", "cap": "Chairs against board-marked concrete", "p": 1}, {"t": "t/whatis_4.jpg", "f": "i/whatis_4.jpg", "r": 1.7766, "c": "#6d6f40", "cap": "Morning light at the threshold", "p": 1}, {"t": "t/whatis_2.jpg", "f": "i/whatis_2.jpg", "r": 1.7766, "c": "#715844", "cap": "Altar, chairs and pews", "p": 1}, {"t": "t/if_2.jpg", "f": "i/if_2.jpg", "r": 1.7766, "c": "#6b350c", "cap": "The museum at dusk", "p": 2}, {"t": "t/if_5.jpg", "f": "i/if_5.jpg", "r": 0.8714, "c": "#673724", "cap": "Jharokhas along the outer wall", "p": 2}, {"t": "t/if_cam7.jpg", "f": "i/if_cam7.jpg", "r": 1.0, "c": "#583e36", "cap": "Chhatri and jharokha niches", "p": 2}, {"t": "t/if_10.jpg", "f": "i/if_10.jpg", "r": 0.745, "c": "#53586e", "cap": "Through a cusped arch", "p": 2}, {"t": "t/if_6.jpg", "f": "i/if_6.jpg", "r": 0.7621, "c": "#715139", "cap": "Through the jaali", "p": 2}, {"t": "t/if_cam9.jpg", "f": "i/if_cam9.jpg", "r": 0.745, "c": "#5e2d1b", "cap": "Lit chhatris", "p": 2}, {"t": "t/lakehouse_4.jpg", "f": "i/lakehouse_4.jpg", "r": 1.3487, "c": "#247ca1", "cap": "The house on the lake", "p": 3}, {"t": "t/lakehouse_5.jpg", "f": "i/lakehouse_5.jpg", "r": 2.1341, "c": "#465628", "cap": "From across the water", "p": 3}, {"t": "t/lakehouse_3.jpg", "f": "i/lakehouse_3.jpg", "r": 1.1966, "c": "#444b2e", "cap": "Boathouse deck", "p": 3}, {"t": "t/lakehouse_8.jpg", "f": "i/lakehouse_8.jpg", "r": 1.0, "c": "#3d516c", "cap": "Glazed living room and deck", "p": 3}, {"t": "t/lakehouse_6.jpg", "f": "i/lakehouse_6.jpg", "r": 1.4989, "c": "#625944", "cap": "Living room under the timber roof", "p": 3}, {"t": "t/lakehouse_7.jpg", "f": "i/lakehouse_7.jpg", "r": 1.4538, "c": "#51402b", "cap": "Kitchen and fireplace", "p": 3}, {"t": "t/lakehouse_99.jpg", "f": "i/lakehouse_99.jpg", "r": 0.8386, "c": "#384037", "cap": "A reading corner", "p": 3}];window.PROJECTS=[{"cat": "What was", "title": "Tholos of Delphi", "place": "Sanctuary of Athena Pronaia, Delphi, Greece", "text": "A reconstruction of the Tholos within the Sanctuary of Athena Pronaia at Delphi. The project explores the monumentality and craftsmanship of ancient Greek architecture, drawing on historical research and on visual references from the game Assassin\u2019s Creed Odyssey.", "first": 0}, {"cat": "What is", "title": "Church on the Water", "place": "After Tadao Ando, 1988 \u00b7 Tomamu, Hokkaido, Japan", "text": "A faithful recreation of Tadao Ando\u2019s chapel in Hokkaido, built from source photography and dimensioned drawings.", "first": 5}, {"cat": "What if", "title": "Rajasthan Museum", "place": "Speculative museum \u00b7 Rajasthan, India", "text": "Set within the cultural landscape of Rajasthan, this speculative museum explores how traditional architectural language can be reinterpreted through contemporary design and visualisation.", "first": 10}, {"cat": "Concept", "title": "Lake House", "place": "Concept residence \u00b7 3ds Max + Corona", "text": "A concept retreat on the edge of a mountain lake. Heavy stone walls anchor the house to the ground, while a timber roof and full-height glazing open the living spaces to the water and the hills beyond.", "first": 16}];</script>
+<script src="lib/three.min.js"></script>
+<script src="depth.js"></script>
+</body>
+</html>
