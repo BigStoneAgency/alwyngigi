@@ -25,7 +25,7 @@ const nv = d => { idx = (idx + d + set.length) % set.length; paint(); };
 $('lbp').onclick = () => nv(-1); $('lbn').onclick = () => nv(1); $('lbx').onclick = () => lb.close();
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') nv(1); if (e.key === 'ArrowLeft') nv(-1); });
 lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('wrap')) lb.close(); });
-document.querySelectorAll('.grid,.fallbackgal').forEach(g => {
+document.querySelectorAll('.grid,.fallbackgal,.wf').forEach(g => {
   const figs = [...g.querySelectorAll('figure')];
   const list = figs.map(f => ({ src: f.querySelector('img').src, cap: f.querySelector('figcaption').textContent }));
   figs.forEach((f, i) => { const im = f.querySelector('img'); im.tabIndex = 0; im.setAttribute('role', 'button');

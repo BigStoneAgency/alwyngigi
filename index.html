@@ -6,10 +6,9 @@
 <title>Alwyn Gigi portfolio</title>
 <meta name="claude:search" content="Portfolio website of an architect and architectural visualisation artist. Visitors scroll through a 3D depth gallery where renders of four projects float in space and the background shifts colour with each image, compare a clay model with its final render, browse architectural photography on white pages and read a CV with contact details. Similar to an Awwwards-style WebGL archviz portfolio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230d0d0c%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22%3EAG%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--d:#0d0d0c;--l:#fff;--l2:#f2f1ee;--ink:#141413;--mute:#6d6b66;--dm:#b3b0a8;--sans:Inter,system-ui,sans-serif;--ser:"Cormorant Garamond",Georgia,serif;--g:max(5vw,16px)}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}@font-face{font-family:CG;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}@font-face{font-family:CG;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-style:italic;font-weight:500;font-display:swap}
+:root{--d:#0d0d0c;--l:#fff;--l2:#f2f1ee;--ink:#141413;--mute:#6d6b66;--dm:#b3b0a8;--sans:SG,system-ui,sans-serif;--ser:CG,"Cormorant Garamond",Georgia,serif;--g:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--d);color:#f1efea;font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -46,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hud{position:absolute;inset:0;pointer-events:none;z-index:2}
 .intro{position:absolute;left:var(--g);right:var(--g);bottom:clamp(28px,7vh,72px);transition:opacity .5s,transform .5s}
-.intro h1{font-size:clamp(56px,10vw,168px);line-height:.9;letter-spacing:-.045em;font-weight:600;margin:0 0 18px}
+.intro h1{font-size:clamp(56px,10vw,168px);line-height:.9;letter-spacing:-.035em;font-weight:600;margin:0 0 18px}
 .intro p{font-size:clamp(17px,1.5vw,21px);max-width:32em;margin:0;color:#ecE9e2}
 .intro .hint{margin-top:22px;font-size:14px;color:var(--dm);display:flex;align-items:center;gap:10px}
 .intro .hint i{width:1px;height:34px;background:currentColor;display:inline-block;animation:drip 1.8s infinite}
@@ -101,7 +100,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .clay{background:var(--d)}
 .clay .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(28px,4vw,48px)}
 .clay .cat{font-size:24px;color:var(--dm)}
-.clay h2{font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.035em;font-weight:600;margin:6px 0 0}
+.clay h2{font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.025em;font-weight:600;margin:6px 0 0}
 .clay p{color:#cfccc4;max-width:62ch;margin:0}
 .cmp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#888;max-width:1400px}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -113,6 +112,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .cmp:has(input:focus-visible){outline:2px solid #fff;outline-offset:4px}
 .cap{font-size:14px;color:var(--dm);margin-top:12px}
+.wfh{font-family:var(--ser);font-style:italic;font-weight:400;font-size:clamp(28px,3vw,40px);margin:clamp(48px,7vw,96px) 0 18px;border-bottom:1px solid #2c2b28;padding-bottom:10px;color:#f1efea}
+.wf{columns:3 300px;column-gap:20px}
+.wf figure{break-inside:avoid;margin:0 0 24px;overflow:hidden}
+.wf img{cursor:zoom-in;background:#1d1c1a;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.wf figure:hover img{transform:scale(1.03)}
+.wf figcaption{font-size:14px;color:var(--dm);margin-top:8px}.wf figcaption b{font-weight:500;color:#f1efea;display:block}
 @media(max-width:820px){.clay .hd{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band clay" id="clay" aria-labelledby="clt">
@@ -125,6 +130,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <input type="range" id="cmpr" min="0" max="100" value="50" aria-label="Drag to compare the clay model with the final render">
  </div>
  <p class="cap">Chairs and bench along the concrete wall: 3ds Max clay model and Corona render.</p>
+ <h3 class="wfh rv">Clay models and work files</h3>
+ <div class="wf"><figure class="rv"><img src="i/w_clay_ext.jpg" width="1777" height="1060" alt="3ds Max clay model: the Tholos and the sanctuary terrace" loading=lazy decoding=async><figcaption><b>Tholos of Delphi</b>3ds Max clay model: the Tholos and the sanctuary terrace</figcaption></figure><figure class="rv"><img src="i/w_clay_int.jpg" width="1761" height="1077" alt="Lighting setup inside the colonnade" loading=lazy decoding=async><figcaption><b>Tholos of Delphi</b>Lighting setup inside the colonnade</figcaption></figure><figure class="rv"><img src="i/clay_church.jpg" width="1729" height="999" alt="Clay model of the chapel interior, same camera as the final render" loading=lazy decoding=async><figcaption><b>Church on the Water</b>Clay model of the chapel interior, same camera as the final render</figcaption></figure><figure class="rv"><img src="i/c_clay_ext1.jpg" width="1746" height="913" alt="Clay model: chapel, cross and pond" loading=lazy decoding=async><figcaption><b>Church on the Water</b>Clay model: chapel, cross and pond</figcaption></figure><figure class="rv"><img src="i/c_clay_ext2.jpg" width="1785" height="1002" alt="Clay model: the open glass wall" loading=lazy decoding=async><figcaption><b>Church on the Water</b>Clay model: the open glass wall</figcaption></figure><figure class="rv"><img src="i/r_views.jpg" width="1830" height="1110" alt="3ds Max viewports: cameras and lights on the chhatris" loading=lazy decoding=async><figcaption><b>Rajasthan Museum</b>3ds Max viewports: cameras and lights on the chhatris</figcaption></figure><figure class="rv"><img src="i/r_clay.jpg" width="1669" height="934" alt="Clay model of the fort wall and gateway" loading=lazy decoding=async><figcaption><b>Rajasthan Museum</b>Clay model of the fort wall and gateway</figcaption></figure><figure class="rv"><img src="i/r_nodes.jpg" width="1059" height="1213" alt="Corona material node graph" loading=lazy decoding=async><figcaption><b>Rajasthan Museum</b>Corona material node graph</figcaption></figure><figure class="rv"><img src="i/l_view.jpg" width="1556" height="838" alt="Viewport: the house, the lake and scatter volumes" loading=lazy decoding=async><figcaption><b>Lake House</b>Viewport: the house, the lake and scatter volumes</figcaption></figure><figure class="rv"><img src="i/l_elev.jpg" width="1565" height="836" alt="Front view of the scene setup" loading=lazy decoding=async><figcaption><b>Lake House</b>Front view of the scene setup</figcaption></figure><figure class="rv"><img src="i/l_nodes.jpg" width="999" height="832" alt="Material node graph" loading=lazy decoding=async><figcaption><b>Lake House</b>Material node graph</figcaption></figure></div>
 </section>
 
 <style>
@@ -162,7 +169,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .role .m{font-size:14px;color:var(--mute)}
 .role ul{margin:6px 0 0;padding-left:18px;color:#3d3c38;font-size:15.5px}
 .skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.skills p{margin:0;color:#3d3c38;font-size:15.5px;line-height:1.75}
+.skills h5{font-size:15px;font-weight:600;margin:0 0 8px;color:#141413}.skills h5~h5{margin-top:22px}
+.tl{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.75;color:#3d3c38}.tl li{padding-left:14px;position:relative}.tl li::before{content:'';position:absolute;left:0;top:.85em;width:6px;height:1px;background:#8a8882}
 @media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}.ab figure{position:static}}
 @media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -182,8 +190,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="role"><b>Architect Intern</b><span class="m">PPA, Sikkim · 2021 – 2022</span><ul><li>Assisted in architectural design, drafting and 3D modelling.</li><li>Prepared presentation and construction drawings.</li><li>Participated in site visits and construction coordination.</li><li>Supported project development from concept through execution.</li></ul></div>
     <h4>Skills</h4>
     <div class="skills">
-     <p><b>Professional</b><br>Photorealistic rendering · 3D modelling · Cinematic composition · Architectural design · Post-production · Photography · Technical documentation · Construction coordination · Visual storytelling · Team collaboration · Time management · Problem solving</p>
-     <p><b>Software</b><br>3ds Max + Corona · Unreal Engine · SketchUp · Lumion · V-Ray · D5 · Enscape · AutoCAD · Photoshop · Lightroom · Illustrator · Premiere Pro · After Effects · Substance 3D Designer · MS Office</p>
+     <div><h5>Professional</h5><ul class="tl"><li>Photorealistic rendering</li><li>3D modelling</li><li>Cinematic composition</li><li>Architectural design</li><li>Post-production</li><li>Photography</li><li>Technical documentation</li><li>Construction coordination</li><li>Visual storytelling</li><li>Team collaboration</li><li>Time management</li><li>Problem solving</li></ul></div>
+     <div><h5>Modelling &amp; texturing</h5><ul class="tl"><li>3ds Max</li><li>SketchUp</li><li>AutoCAD</li><li>Substance 3D Designer</li></ul>
+      <h5>Rendering &amp; real-time</h5><ul class="tl"><li>Corona</li><li>V-Ray</li><li>Unreal Engine</li><li>D5 Render</li><li>Lumion</li><li>Enscape</li></ul>
+      <h5>Post-production</h5><ul class="tl"><li>Photoshop</li><li>Lightroom</li><li>Illustrator</li><li>Premiere Pro</li><li>After Effects</li></ul>
+      <h5>Camera</h5><ul class="tl"><li>Canon 5D Mark III</li></ul></div>
     </div>
    </div>
   </div>
@@ -192,7 +203,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <style>
 .contact .cat{font-size:24px;color:var(--dm)}
-.contact h2{font-size:clamp(40px,6.5vw,104px);line-height:.98;letter-spacing:-.04em;font-weight:600;margin:8px 0 clamp(28px,4vw,48px);max-width:14ch}
+.contact h2{font-size:clamp(40px,6.5vw,104px);line-height:.98;letter-spacing:-.03em;font-weight:600;margin:8px 0 clamp(28px,4vw,48px);max-width:14ch}
 .cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid #2c2b28;padding-top:24px}
 .cl span{display:block;font-family:var(--ser);font-style:italic;font-size:22px;color:var(--dm)}
 .cl a{font-size:clamp(18px,1.8vw,24px);text-decoration:none;overflow-wrap:anywhere}.cl a:hover{text-decoration:underline;text-underline-offset:5px}
